@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Capital Partners — Trade With Conviction</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── RESET & BASE ─────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      background: #080810;
+      color: #e8e4dc;
+      font-family: 'Inter', sans-serif;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ─── TOKENS ────────────────────────────────────────────────────── */
+    :root {
+      --gold:        #c9a55a;
+      --gold-light:  #e8c97a;
+      --gold-dim:    #8a6e35;
+      --navy:        #080810;
+      --navy-2:      #0d0f1e;
+      --navy-3:      #111428;
+      --navy-card:   #0f1120;
+      --border:      rgba(201,165,90,0.18);
+      --border-mid:  rgba(201,165,90,0.35);
+      --text-muted:  #8a8fa8;
+      --text-body:   #c8c4bc;
+      --radius-lg:   16px;
+      --radius-md:   10px;
+      --transition:  0.35s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    a { text-decoration: none; color: inherit; }
+    img { display: block; max-width: 100%; }
+
+    /* ─── SCROLLBAR ─────────────────────────────────────────────────── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--navy); }
+    ::-webkit-scrollbar-thumb { background: var(--gold-dim); border-radius: 3px; }
+
+    /* ─── UTILITIES ─────────────────────────────────────────────────── */
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 32px; }
+    .gold { color: var(--gold); }
+    .serif { font-family: 'Playfair Display', serif; }
+    .section-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 11px; font-weight: 600; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--gold);
+      margin-bottom: 16px;
+    }
+    .section-tag::before {
+      content: ''; display: block; width: 24px; height: 1px; background: var(--gold);
+    }
+    .divider {
+      width: 60px; height: 2px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+      margin: 20px 0 32px;
+    }
+
+    /* ─── BUTTON ────────────────────────────────────────────────────── */
+    .btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 14px 32px; border-radius: 4px;
+      font-family: 'Inter', sans-serif; font-size: 13px;
+      font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+      cursor: pointer; border: none; transition: var(--transition);
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, #c9a55a, #e8c97a);
+      color: #0a0a0f;
+    }
+    .btn-gold:hover {
+      background: linear-gradient(135deg, #e8c97a, #c9a55a);
+      box-shadow: 0 8px 32px rgba(201,165,90,0.4);
+      transform: translateY(-2px);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--gold);
+      border: 1px solid var(--border-mid);
+    }
+    .btn-outline:hover {
+      background: rgba(201,165,90,0.08);
+      border-color: var(--gold);
+      transform: translateY(-2px);
+    }
+    .btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+    /* ─── NAV ───────────────────────────────────────────────────────── */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 0 32px;
+      transition: background var(--transition), box-shadow var(--transition);
+    }
+    .nav.scrolled {
+      background: rgba(8,8,16,0.96);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 1px 0 var(--border);
+    }
+    .nav-inner {
+      max-width: 1180px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 76px;
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 12px;
+    }
+    .nav-logo-mark {
+      width: 36px; height: 36px;
+      border: 1.5px solid var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+    }
+    .nav-logo-mark::before {
+      content: 'CP';
+      font-family: 'Playfair Display', serif;
+      font-size: 13px; font-weight: 700;
+      color: var(--gold); letter-spacing: 0.05em;
+    }
+    .nav-logo-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 17px; font-weight: 600;
+      color: #fff; letter-spacing: 0.04em;
+      line-height: 1.2;
+    }
+    .nav-logo-sub {
+      font-family: 'Inter', sans-serif;
+      font-size: 9px; font-weight: 500; letter-spacing: 0.25em;
+      text-transform: uppercase; color: var(--gold); margin-top: 2px;
+    }
+    .nav-links {
+      display: flex; align-items: center; gap: 40px; list-style: none;
+    }
+    .nav-links a {
+      font-size: 12px; font-weight: 500; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--text-muted);
+      transition: color var(--transition);
+    }
+    .nav-links a:hover { color: var(--gold-light); }
+    .nav-cta { display: flex; align-items: center; gap: 12px; }
+
+    /* ─── HERO ──────────────────────────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      position: relative; overflow: hidden;
+      background: radial-gradient(ellipse 120% 80% at 60% 40%, #141630 0%, #080810 60%);
+      padding: 140px 0 100px;
+    }
+    .hero-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(201,165,90,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201,165,90,0.04) 1px, transparent 1px);
+      background-size: 80px 80px;
+      mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 0%, transparent 80%);
+    }
+    .hero-glow {
+      position: absolute;
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(201,165,90,0.08) 0%, transparent 70%);
+      top: -150px; right: -100px; pointer-events: none;
+    }
+    .hero-glow-2 {
+      position: absolute;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(80,100,255,0.06) 0%, transparent 70%);
+      bottom: -100px; left: -80px; pointer-events: none;
+    }
+    .hero-content { position: relative; z-index: 2; max-width: 780px; }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 12px;
+      margin-bottom: 32px;
+    }
+    .hero-eyebrow-line { width: 40px; height: 1px; background: var(--gold); }
+    .hero-eyebrow-text {
+      font-size: 11px; font-weight: 600; letter-spacing: 0.28em;
+      text-transform: uppercase; color: var(--gold);
+    }
+    .hero-headline {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(44px, 6vw, 80px);
+      font-weight: 700; line-height: 1.1;
+      color: #fff; margin-bottom: 28px;
+    }
+    .hero-headline span {
+      display: block;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
+      font-size: 18px; font-weight: 300; color: var(--text-body);
+      max-width: 560px; margin-bottom: 48px; line-height: 1.75;
+    }
+    .hero-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .hero-badges {
+      display: flex; align-items: center; gap: 32px;
+      margin-top: 72px; padding-top: 40px;
+      border-top: 1px solid var(--border);
+    }
+    .hero-badge {
+      display: flex; flex-direction: column;
+    }
+    .hero-badge-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px; font-weight: 700; color: #fff; line-height: 1;
+    }
+    .hero-badge-num span { color: var(--gold); }
+    .hero-badge-label {
+      font-size: 11px; font-weight: 500; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--text-muted); margin-top: 6px;
+    }
+    .hero-badge-sep { width: 1px; height: 40px; background: var(--border); }
+
+    /* scroll indicator */
+    .scroll-hint {
+      position: absolute; bottom: 40px; left: 50%;
+      transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .scroll-hint-line {
+      width: 1px; height: 48px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 1; transform: scaleY(1); }
+      50% { opacity: 0.4; transform: scaleY(0.6); }
+    }
+
+    /* ─── ABOUT ─────────────────────────────────────────────────────── */
+    .about {
+      padding: 120px 0;
+      background: var(--navy-2);
+      position: relative;
+    }
+    .about::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0;
+      height: 1px; background: linear-gradient(90deg, transparent, var(--border-mid), transparent);
+    }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+    }
+    .about-visual {
+      position: relative; display: flex; align-items: center; justify-content: center;
+    }
+    .about-chart-frame {
+      width: 100%; aspect-ratio: 1;
+      max-width: 420px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: var(--navy-card);
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+    }
+    .about-chart-frame::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(circle at 50% 50%, rgba(201,165,90,0.04) 0%, transparent 70%);
+    }
+    /* SVG chart illustration inside the frame */
+    .chart-svg { width: 90%; height: 90%; }
+    .about-badge {
+      position: absolute; bottom: -20px; right: -20px;
+      background: var(--navy-card); border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 24px;
+      backdrop-filter: blur(8px);
+    }
+    .about-badge-val {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px; font-weight: 700; color: var(--gold);
+    }
+    .about-badge-label {
+      font-size: 11px; color: var(--text-muted); margin-top: 2px; white-space: nowrap;
+    }
+    .about-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(30px, 3.5vw, 44px); font-weight: 700;
+      color: #fff; line-height: 1.25; margin-bottom: 24px;
+    }
+    .about-body { color: var(--text-body); margin-bottom: 16px; font-size: 15.5px; }
+    .about-pillars {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 36px;
+    }
+    .about-pillar {
+      border: 1px solid var(--border); border-radius: var(--radius-md);
+      padding: 20px;
+      background: rgba(201,165,90,0.03);
+      transition: var(--transition);
+    }
+    .about-pillar:hover { border-color: var(--gold-dim); background: rgba(201,165,90,0.06); }
+    .about-pillar-icon {
+      font-size: 20px; margin-bottom: 8px;
+    }
+    .about-pillar-title {
+      font-size: 13px; font-weight: 600; color: #fff; margin-bottom: 4px; letter-spacing: 0.04em;
+    }
+    .about-pillar-desc { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+
+    /* ─── METHODOLOGY ───────────────────────────────────────────────── */
+    .methodology {
+      padding: 120px 0;
+      background: var(--navy);
+      position: relative; overflow: hidden;
+    }
+    .methodology::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0;
+      height: 1px; background: linear-gradient(90deg, transparent, var(--border-mid), transparent);
+    }
+    .methodology-header { text-align: center; max-width: 640px; margin: 0 auto 80px; }
+    .methodology-header .divider { margin: 20px auto 32px; }
+    .methodology-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(32px, 4vw, 50px); font-weight: 700;
+      color: #fff; line-height: 1.2; margin-bottom: 20px;
+    }
+    .methodology-sub { color: var(--text-body); font-size: 16px; }
+    .steps {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+      position: relative;
+    }
+    .steps::before {
+      content: ''; position: absolute;
+      top: 52px; left: 16.5%; right: 16.5%;
+      height: 1px; background: linear-gradient(90deg, var(--gold-dim), var(--gold), var(--gold-dim));
+      z-index: 0;
+    }
+    .step {
+      background: var(--navy-card); border: 1px solid var(--border);
+      padding: 48px 36px; position: relative; z-index: 1;
+      transition: var(--transition);
+    }
+    .step:hover { background: #131528; border-color: var(--gold-dim); }
+    .step:hover .step-num { color: var(--gold-light); }
+    .step-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 56px; font-weight: 800;
+      color: var(--gold-dim); line-height: 1;
+      margin-bottom: 24px; transition: var(--transition);
+      display: block;
+    }
+    .step-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px; font-weight: 600; color: #fff;
+      margin-bottom: 12px; line-height: 1.3;
+    }
+    .step-body { color: var(--text-body); font-size: 14px; line-height: 1.75; }
+    .step-tag {
+      display: inline-block; margin-top: 20px;
+      font-size: 10px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--gold); border: 1px solid var(--border-mid);
+      padding: 5px 12px; border-radius: 2px;
+    }
+
+    /* ─── MARKET APP ────────────────────────────────────────────────── */
+    .market-app {
+      padding: 120px 0;
+      background: var(--navy-2);
+      position: relative; overflow: hidden;
+    }
+    .market-app::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0;
+      height: 1px; background: linear-gradient(90deg, transparent, var(--border-mid), transparent);
+    }
+    .market-app-grid {
+      display: grid; grid-template-columns: 1fr 1.2fr; gap: 80px; align-items: center;
+    }
+    .market-app-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(30px, 3.5vw, 46px); font-weight: 700;
+      color: #fff; line-height: 1.2; margin-bottom: 20px;
+    }
+    .market-app-sub { color: var(--text-body); font-size: 15.5px; margin-bottom: 40px; }
+    .features {
+      display: flex; flex-direction: column; gap: 12px; margin-bottom: 40px;
+    }
+    .feature {
+      display: flex; align-items: flex-start; gap: 16px;
+      padding: 18px 20px; border: 1px solid var(--border);
+      border-radius: var(--radius-md); transition: var(--transition);
+      background: rgba(201,165,90,0.02);
+    }
+    .feature:hover { border-color: var(--gold-dim); background: rgba(201,165,90,0.06); }
+    .feature-icon {
+      width: 36px; height: 36px; flex-shrink: 0;
+      border: 1px solid var(--border); border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px;
+    }
+    .feature-title { font-size: 14px; font-weight: 600; color: #fff; margin-bottom: 4px; }
+    .feature-desc { font-size: 13px; color: var(--text-muted); line-height: 1.55; }
+
+    /* App mockup */
+    .app-mockup {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: var(--navy-3);
+      overflow: hidden; position: relative;
+    }
+    .app-mockup-bar {
+      background: #0d0f1e; padding: 12px 16px;
+      display: flex; align-items: center; gap: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .app-mockup-dot { width: 10px; height: 10px; border-radius: 50%; }
+    .app-mockup-title {
+      flex: 1; text-align: center;
+      font-size: 11px; font-weight: 500; letter-spacing: 0.1em; color: var(--text-muted);
+    }
+    .app-mockup-body { padding: 24px; }
+    .app-instruments {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;
+    }
+    .app-instrument {
+      border: 1px solid var(--border); border-radius: 8px;
+      padding: 12px 14px; background: rgba(255,255,255,0.02);
+      transition: var(--transition);
+    }
+    .app-instrument:hover { border-color: var(--gold-dim); }
+    .app-inst-header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 8px;
+    }
+    .app-inst-name { font-size: 12px; font-weight: 600; color: #fff; }
+    .app-inst-bias {
+      font-size: 10px; font-weight: 600; letter-spacing: 0.08em;
+      padding: 3px 8px; border-radius: 3px;
+    }
+    .app-inst-bias.bull { background: rgba(52,199,89,0.12); color: #34c759; }
+    .app-inst-bias.bear { background: rgba(255,69,58,0.12); color: #ff453a; }
+    .app-inst-bar { height: 3px; border-radius: 2px; background: rgba(255,255,255,0.06); overflow: hidden; margin-bottom: 6px; }
+    .app-inst-fill { height: 100%; border-radius: 2px; background: linear-gradient(90deg, var(--gold-dim), var(--gold)); }
+    .app-inst-conf { font-size: 10px; color: var(--text-muted); }
+
+    /* ─── TESTIMONIALS ──────────────────────────────────────────────── */
+    .testimonials {
+      padding: 120px 0;
+      background: var(--navy);
+      position: relative;
+    }
+    .testimonials::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0;
+      height: 1px; background: linear-gradient(90deg, transparent, var(--border-mid), transparent);
+    }
+    .testimonials-header { text-align: center; max-width: 580px; margin: 0 auto 72px; }
+    .testimonials-header .divider { margin: 20px auto 32px; }
+    .testimonials-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(30px, 3.5vw, 46px); font-weight: 700; color: #fff;
+    }
+    .testimonials-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+    }
+    .testimonial {
+      border: 1px solid var(--border); border-radius: var(--radius-lg);
+      padding: 36px 32px; background: var(--navy-card);
+      position: relative; transition: var(--transition);
+    }
+    .testimonial:hover { border-color: var(--gold-dim); transform: translateY(-4px); }
+    .testimonial-quote {
+      font-family: 'Playfair Display', serif;
+      font-size: 48px; line-height: 0.8;
+      color: var(--gold); opacity: 0.4;
+      margin-bottom: 20px;
+    }
+    .testimonial-body {
+      font-size: 14.5px; color: var(--text-body);
+      line-height: 1.8; margin-bottom: 28px; font-style: italic;
+    }
+    .testimonial-author { display: flex; align-items: center; gap: 14px; }
+    .testimonial-avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      border: 1px solid var(--border);
+      background: linear-gradient(135deg, var(--gold-dim), #1a1f35);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 16px; font-weight: 700; color: var(--gold);
+      flex-shrink: 0;
+    }
+    .testimonial-name { font-size: 14px; font-weight: 600; color: #fff; }
+    .testimonial-role { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+    .testimonial-stars { display: flex; gap: 3px; margin-bottom: 4px; }
+    .testimonial-stars span { font-size: 12px; color: var(--gold); }
+
+    /* ─── CTA / BOOK ────────────────────────────────────────────────── */
+    .book {
+      padding: 120px 0;
+      background: var(--navy-2);
+      position: relative; overflow: hidden;
+    }
+    .book::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0;
+      height: 1px; background: linear-gradient(90deg, transparent, var(--border-mid), transparent);
+    }
+    .book-glow {
+      position: absolute;
+      width: 800px; height: 800px;
+      background: radial-gradient(circle, rgba(201,165,90,0.055) 0%, transparent 65%);
+      top: -300px; right: -200px; pointer-events: none;
+    }
+    .book-inner {
+      max-width: 800px; margin: 0 auto; text-align: center; position: relative; z-index: 1;
+    }
+    .book-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(34px, 4.5vw, 58px); font-weight: 700;
+      color: #fff; line-height: 1.2; margin-bottom: 24px;
+    }
+    .book-heading span { color: var(--gold); }
+    .book-sub { color: var(--text-body); font-size: 17px; margin-bottom: 56px; }
+    .book-form {
+      display: flex; flex-direction: column; gap: 16px;
+      max-width: 480px; margin: 0 auto;
+    }
+    .book-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .book-input {
+      width: 100%; padding: 15px 18px;
+      background: var(--navy-3); border: 1px solid var(--border);
+      border-radius: 6px; color: #fff;
+      font-family: 'Inter', sans-serif; font-size: 14px;
+      transition: var(--transition); outline: none;
+    }
+    .book-input::placeholder { color: var(--text-muted); }
+    .book-input:focus { border-color: var(--gold-dim); background: rgba(201,165,90,0.04); }
+    .book-select {
+      width: 100%; padding: 15px 18px;
+      background: var(--navy-3); border: 1px solid var(--border);
+      border-radius: 6px; color: var(--text-muted);
+      font-family: 'Inter', sans-serif; font-size: 14px;
+      transition: var(--transition); outline: none;
+      appearance: none;
+      cursor: pointer;
+    }
+    .book-select:focus { border-color: var(--gold-dim); color: #fff; }
+    .book-submit {
+      width: 100%; padding: 17px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      border: none; border-radius: 6px;
+      font-family: 'Inter', sans-serif; font-size: 13px;
+      font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+      color: #0a0a0f; cursor: pointer; transition: var(--transition);
+      margin-top: 4px;
+    }
+    .book-submit:hover {
+      box-shadow: 0 8px 40px rgba(201,165,90,0.45);
+      transform: translateY(-2px);
+    }
+    .book-note {
+      font-size: 12px; color: var(--text-muted); margin-top: 16px;
+    }
+
+    /* ─── FOOTER ────────────────────────────────────────────────────── */
+    .footer {
+      background: #050508; padding: 72px 0 40px;
+      border-top: 1px solid var(--border);
+    }
+    .footer-grid {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 60px;
+      padding-bottom: 56px; border-bottom: 1px solid var(--border);
+      margin-bottom: 40px;
+    }
+    .footer-brand-text {
+      font-family: 'Playfair Display', serif; font-size: 20px;
+      font-weight: 700; color: #fff; margin-bottom: 4px;
+    }
+    .footer-brand-sub {
+      font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 16px;
+    }
+    .footer-tagline { font-size: 13px; color: var(--text-muted); line-height: 1.7; max-width: 240px; }
+    .footer-col-title {
+      font-size: 11px; font-weight: 600; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 20px;
+    }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .footer-links a {
+      font-size: 13px; color: var(--text-muted); transition: color var(--transition);
+    }
+    .footer-links a:hover { color: var(--gold-light); }
+    .footer-bottom {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 12px;
+    }
+    .footer-copy { font-size: 12px; color: var(--text-muted); }
+    .footer-copy span { color: var(--gold); }
+    .footer-legal { display: flex; gap: 24px; }
+    .footer-legal a { font-size: 12px; color: var(--text-muted); transition: color var(--transition); }
+    .footer-legal a:hover { color: var(--gold-light); }
+
+    /* ─── ANIMATIONS ────────────────────────────────────────────────── */
+    .fade-in {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+    .fade-in-delay-1 { transition-delay: 0.1s; }
+    .fade-in-delay-2 { transition-delay: 0.2s; }
+    .fade-in-delay-3 { transition-delay: 0.3s; }
+    .fade-in-delay-4 { transition-delay: 0.4s; }
+
+    /* ─── RESPONSIVE ────────────────────────────────────────────────── */
+    @media (max-width: 1024px) {
+      .about-grid,
+      .market-app-grid { grid-template-columns: 1fr; gap: 56px; }
+      .about-visual { order: -1; }
+      .steps { grid-template-columns: 1fr; }
+      .steps::before { display: none; }
+      .testimonials-grid { grid-template-columns: 1fr; max-width: 540px; margin: 0 auto; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .container { padding: 0 20px; }
+      .book-row { grid-template-columns: 1fr; }
+      .hero-badges { flex-direction: column; gap: 24px; }
+      .hero-badge-sep { display: none; }
+      .about-pillars { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .app-instruments { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ─── NAVIGATION ─────────────────────────────────────────────── -->
+  <nav class="nav" id="mainNav">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <div class="nav-logo-mark"></div>
+        <div>
+          <div class="nav-logo-text">Capital Partners</div>
+          <div class="nav-logo-sub">Strategic Trading Group</div>
+        </div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#methodology">Methodology</a></li>
+        <li><a href="#platform">Platform</a></li>
+        <li><a href="#testimonials">Members</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a href="#book" class="btn btn-outline" style="padding:10px 24px;font-size:11px;">Book a Call</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ─── HERO ───────────────────────────────────────────────────── -->
+  <section class="hero" id="hero">
+    <div class="hero-grid"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-glow-2"></div>
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-eyebrow">
+          <div class="hero-eyebrow-line"></div>
+          <span class="hero-eyebrow-text">Capital Partners — Strategic Trading Group</span>
+        </div>
+        <h1 class="hero-headline">
+          From Hesitation<br>to
+          <span>Conviction.</span>
+        </h1>
+        <p class="hero-sub">
+          We bridge the gap between junior traders and confident, disciplined execution — through strategic methodology, live market intelligence, and the tools that separate serious traders from the rest.
+        </p>
+        <div class="hero-actions">
+          <a href="#book" class="btn btn-gold">
+            Book a Consultation
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+          </a>
+          <a href="#methodology" class="btn btn-outline">Our Approach</a>
+        </div>
+        <div class="hero-badges">
+          <div class="hero-badge">
+            <span class="hero-badge-num">7<span>+</span></span>
+            <span class="hero-badge-label">Timeframe Analysis</span>
+          </div>
+          <div class="hero-badge-sep"></div>
+          <div class="hero-badge">
+            <span class="hero-badge-num">13<span>+</span></span>
+            <span class="hero-badge-label">Live Instruments</span>
+          </div>
+          <div class="hero-badge-sep"></div>
+          <div class="hero-badge">
+            <span class="hero-badge-num">24<span>/7</span></span>
+            <span class="hero-badge-label">Market Intelligence</span>
+          </div>
+          <div class="hero-badge-sep"></div>
+          <div class="hero-badge">
+            <span class="hero-badge-num">100<span>%</span></span>
+            <span class="hero-badge-label">Strategy-Driven</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-hint">
+      <div class="scroll-hint-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- ─── ABOUT ──────────────────────────────────────────────────── -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-visual fade-in">
+          <div class="about-chart-frame">
+            <svg class="chart-svg" viewBox="0 0 380 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- grid lines -->
+              <line x1="40" y1="40" x2="40" y2="280" stroke="rgba(201,165,90,0.08)" stroke-width="1"/>
+              <line x1="40" y1="280" x2="340" y2="280" stroke="rgba(201,165,90,0.08)" stroke-width="1"/>
+              <line x1="40" y1="200" x2="340" y2="200" stroke="rgba(201,165,90,0.06)" stroke-width="1" stroke-dasharray="4 4"/>
+              <line x1="40" y1="140" x2="340" y2="140" stroke="rgba(201,165,90,0.06)" stroke-width="1" stroke-dasharray="4 4"/>
+              <line x1="40" y1="80" x2="340" y2="80" stroke="rgba(201,165,90,0.06)" stroke-width="1" stroke-dasharray="4 4"/>
+              <!-- area fill -->
+              <defs>
+                <linearGradient id="chartGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#c9a55a" stop-opacity="0.18"/>
+                  <stop offset="100%" stop-color="#c9a55a" stop-opacity="0.0"/>
+                </linearGradient>
+              </defs>
+              <path d="M 60 240 L 80 220 L 100 230 L 120 200 L 140 190 L 160 170 L 180 160 L 200 145 L 220 130 L 240 115 L 260 120 L 280 100 L 300 85 L 320 70 L 320 280 L 60 280 Z"
+                fill="url(#chartGrad)"/>
+              <!-- line -->
+              <path d="M 60 240 L 80 220 L 100 230 L 120 200 L 140 190 L 160 170 L 180 160 L 200 145 L 220 130 L 240 115 L 260 120 L 280 100 L 300 85 L 320 70"
+                stroke="#c9a55a" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- candles (decorative) -->
+              <rect x="58" y="230" width="6" height="14" rx="1" fill="rgba(201,165,90,0.5)"/>
+              <rect x="78" y="212" width="6" height="14" rx="1" fill="rgba(201,165,90,0.5)"/>
+              <rect x="118" y="192" width="6" height="14" rx="1" fill="#34c759" fill-opacity="0.6"/>
+              <rect x="158" y="162" width="6" height="14" rx="1" fill="#34c759" fill-opacity="0.6"/>
+              <rect x="218" y="122" width="6" height="14" rx="1" fill="#34c759" fill-opacity="0.6"/>
+              <rect x="278" y="92" width="6" height="12" rx="1" fill="#34c759" fill-opacity="0.6"/>
+              <rect x="318" y="62" width="6" height="14" rx="1" fill="#34c759" fill-opacity="0.6"/>
+              <!-- glow dot at end -->
+              <circle cx="323" cy="69" r="5" fill="#c9a55a" fill-opacity="0.4"/>
+              <circle cx="323" cy="69" r="3" fill="#c9a55a"/>
+              <!-- labels -->
+              <text x="42" y="285" fill="rgba(201,165,90,0.35)" font-size="9" font-family="Inter,sans-serif">Jan</text>
+              <text x="120" y="285" fill="rgba(201,165,90,0.35)" font-size="9" font-family="Inter,sans-serif">Mar</text>
+              <text x="200" y="285" fill="rgba(201,165,90,0.35)" font-size="9" font-family="Inter,sans-serif">May</text>
+              <text x="278" y="285" fill="rgba(201,165,90,0.35)" font-size="9" font-family="Inter,sans-serif">Jul</text>
+              <text x="22" y="84" fill="rgba(201,165,90,0.35)" font-size="9" font-family="Inter,sans-serif">HI</text>
+              <text x="22" y="204" fill="rgba(201,165,90,0.35)" font-size="9" font-family="Inter,sans-serif">LO</text>
+            </svg>
+            <div class="about-badge">
+              <div class="about-badge-val">94%</div>
+              <div class="about-badge-label">Member Confidence Rate</div>
+            </div>
+          </div>
+        </div>
+        <div class="fade-in fade-in-delay-1">
+          <div class="section-tag">Who We Are</div>
+          <h2 class="about-heading">Built by traders,<br>for traders who are<br>serious about growth.</h2>
+          <div class="divider"></div>
+          <p class="about-body">Capital Partners is a strategic trading group built on one core belief: that with the right methodology, any dedicated individual can trade with confidence and consistency.</p>
+          <p class="about-body">We exist to close the gap between raw market interest and disciplined, structured execution — combining mentorship, proprietary tools, and a community that holds each other to a higher standard.</p>
+          <div class="about-pillars">
+            <div class="about-pillar">
+              <div class="about-pillar-icon">📐</div>
+              <div class="about-pillar-title">Structured Methodology</div>
+              <div class="about-pillar-desc">A replicable framework — not guesswork.</div>
+            </div>
+            <div class="about-pillar">
+              <div class="about-pillar-icon">📡</div>
+              <div class="about-pillar-title">Live Market Data</div>
+              <div class="about-pillar-desc">Real-time bias across all key instruments.</div>
+            </div>
+            <div class="about-pillar">
+              <div class="about-pillar-icon">🧠</div>
+              <div class="about-pillar-title">Mentorship-Led</div>
+              <div class="about-pillar-desc">Senior traders guiding every decision.</div>
+            </div>
+            <div class="about-pillar">
+              <div class="about-pillar-icon">🤝</div>
+              <div class="about-pillar-title">Group Accountability</div>
+              <div class="about-pillar-desc">A community that elevates standards.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── METHODOLOGY ────────────────────────────────────────────── -->
+  <section class="methodology" id="methodology">
+    <div class="container">
+      <div class="methodology-header">
+        <div class="section-tag">The Framework</div>
+        <h2 class="methodology-heading">Our Three-Phase<br>Trading Methodology</h2>
+        <div class="divider"></div>
+        <p class="methodology-sub">Every successful trade follows a structure. We teach that structure — and give you the tools to execute it with precision.</p>
+      </div>
+      <div class="steps">
+        <div class="step fade-in">
+          <span class="step-num">01</span>
+          <div class="step-title">Market Bias &amp; Context</div>
+          <p class="step-body">Before a single position is taken, we establish the macro and structural bias of the market across multiple timeframes — understanding the "why" behind every potential move.</p>
+          <span class="step-tag">Analysis First</span>
+        </div>
+        <div class="step fade-in fade-in-delay-1">
+          <span class="step-num">02</span>
+          <div class="step-title">Strategic Entry &amp; Confirmation</div>
+          <p class="step-body">Using a rule-based confluence model, we identify precise entry zones backed by price action, sentiment signals, and our proprietary bias engine — eliminating emotional decisions.</p>
+          <span class="step-tag">Rule-Based Execution</span>
+        </div>
+        <div class="step fade-in fade-in-delay-2">
+          <span class="step-num">03</span>
+          <div class="step-title">Risk, Review &amp; Refinement</div>
+          <p class="step-body">Every trade is managed and reviewed against defined risk parameters. Through post-trade analysis and group feedback, members continuously refine their edge and compound their knowledge.</p>
+          <span class="step-tag">Continuous Growth</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── MARKET APP ─────────────────────────────────────────────── -->
+  <section class="market-app" id="platform">
+    <div class="container">
+      <div class="market-app-grid">
+        <div class="fade-in">
+          <div class="section-tag">Our Edge</div>
+          <h2 class="market-app-heading">The Platform That Sets Us Apart.</h2>
+          <div class="divider"></div>
+          <p class="market-app-sub">While others offer opinions, we provide data. Our proprietary market intelligence platform gives members a live, quantified view of market bias across every major instrument and timeframe — in real time.</p>
+          <div class="features">
+            <div class="feature">
+              <div class="feature-icon">📊</div>
+              <div>
+                <div class="feature-title">7-Timeframe Bias Tracking</div>
+                <div class="feature-desc">From 5-minute scalp bias to monthly macro direction — all instruments, all timeframes, live.</div>
+              </div>
+            </div>
+            <div class="feature">
+              <div class="feature-icon">📰</div>
+              <div>
+                <div class="feature-title">Sentiment-Driven News Intelligence</div>
+                <div class="feature-desc">RSS feeds across 6 major sources scored for sentiment and linked to relevant instruments automatically.</div>
+              </div>
+            </div>
+            <div class="feature">
+              <div class="feature-icon">📅</div>
+              <div>
+                <div class="feature-title">Economic Calendar Integration</div>
+                <div class="feature-desc">NFP, CPI, FOMC, PMI — live-scraped dates with event bias overlays so you're never caught off guard.</div>
+              </div>
+            </div>
+            <div class="feature">
+              <div class="feature-icon">🔔</div>
+              <div>
+                <div class="feature-title">Custom Price &amp; Bias Alerts</div>
+                <div class="feature-desc">Set alerts on bias shifts, confidence thresholds, or price levels — get notified the moment conditions are met.</div>
+              </div>
+            </div>
+          </div>
+          <a href="#book" class="btn btn-gold">Get Member Access</a>
+        </div>
+        <div class="app-mockup fade-in fade-in-delay-1">
+          <div class="app-mockup-bar">
+            <div class="app-mockup-dot" style="background:#ff453a;"></div>
+            <div class="app-mockup-dot" style="background:#ffd60a;"></div>
+            <div class="app-mockup-dot" style="background:#34c759;"></div>
+            <div class="app-mockup-title">Capital Partners — Market Intelligence</div>
+          </div>
+          <div class="app-mockup-body">
+            <div style="font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-muted);margin-bottom:14px;">Live Instrument Bias — Daily Timeframe</div>
+            <div class="app-instruments">
+              <div class="app-instrument">
+                <div class="app-inst-header">
+                  <span class="app-inst-name">EUR/USD</span>
+                  <span class="app-inst-bias bull">Bullish</span>
+                </div>
+                <div class="app-inst-bar"><div class="app-inst-fill" style="width:78%;"></div></div>
+                <div class="app-inst-conf">Confidence: 78%</div>
+              </div>
+              <div class="app-instrument">
+                <div class="app-inst-header">
+                  <span class="app-inst-name">GBP/USD</span>
+                  <span class="app-inst-bias bull">Bullish</span>
+                </div>
+                <div class="app-inst-bar"><div class="app-inst-fill" style="width:65%;"></div></div>
+                <div class="app-inst-conf">Confidence: 65%</div>
+              </div>
+              <div class="app-instrument">
+                <div class="app-inst-header">
+                  <span class="app-inst-name">USD/JPY</span>
+                  <span class="app-inst-bias bear">Bearish</span>
+                </div>
+                <div class="app-inst-bar"><div class="app-inst-fill" style="width:71%;background:linear-gradient(90deg,#7a1a1a,#ff453a);"></div></div>
+                <div class="app-inst-conf">Confidence: 71%</div>
+              </div>
+              <div class="app-instrument">
+                <div class="app-inst-header">
+                  <span class="app-inst-name">XAU/USD</span>
+                  <span class="app-inst-bias bull">Bullish</span>
+                </div>
+                <div class="app-inst-bar"><div class="app-inst-fill" style="width:84%;"></div></div>
+                <div class="app-inst-conf">Confidence: 84%</div>
+              </div>
+              <div class="app-instrument">
+                <div class="app-inst-header">
+                  <span class="app-inst-name">US500</span>
+                  <span class="app-inst-bias bull">Bullish</span>
+                </div>
+                <div class="app-inst-bar"><div class="app-inst-fill" style="width:60%;"></div></div>
+                <div class="app-inst-conf">Confidence: 60%</div>
+              </div>
+              <div class="app-instrument">
+                <div class="app-inst-header">
+                  <span class="app-inst-name">USD/CAD</span>
+                  <span class="app-inst-bias bear">Bearish</span>
+                </div>
+                <div class="app-inst-bar"><div class="app-inst-fill" style="width:55%;background:linear-gradient(90deg,#7a1a1a,#ff453a);"></div></div>
+                <div class="app-inst-conf">Confidence: 55%</div>
+              </div>
+            </div>
+            <div style="margin-top:16px;padding-top:16px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;">
+              <span style="font-size:10px;color:var(--text-muted);">● Live  •  Updated 2 min ago</span>
+              <span style="font-size:10px;color:var(--gold);letter-spacing:0.1em;">13 INSTRUMENTS TRACKED</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── TESTIMONIALS ───────────────────────────────────────────── -->
+  <section class="testimonials" id="testimonials">
+    <div class="container">
+      <div class="testimonials-header">
+        <div class="section-tag">Member Results</div>
+        <h2 class="testimonials-heading">Traders Who<br>Made the Shift.</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial fade-in">
+          <div class="testimonial-quote">"</div>
+          <div class="testimonial-stars">
+            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+          </div>
+          <p class="testimonial-body">I'd been trading for two years with inconsistent results. The Capital Partners methodology gave me a framework I could trust. Within three months, my win rate improved dramatically and — more importantly — I stopped trading emotionally.</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">TM</div>
+            <div>
+              <div class="testimonial-name">Tebogo M.</div>
+              <div class="testimonial-role">Forex Trader — Johannesburg</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial fade-in fade-in-delay-1">
+          <div class="testimonial-quote">"</div>
+          <div class="testimonial-stars">
+            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+          </div>
+          <p class="testimonial-body">The Market Intelligence Platform is unlike anything I've seen. Knowing the real-time bias across all my instruments before I even open a chart changes everything. It's not a signal service — it's a decision support system.</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">SR</div>
+            <div>
+              <div class="testimonial-name">Sipho R.</div>
+              <div class="testimonial-role">Indices Trader — Cape Town</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial fade-in fade-in-delay-2">
+          <div class="testimonial-quote">"</div>
+          <div class="testimonial-stars">
+            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+          </div>
+          <p class="testimonial-body">Capital Partners isn't just a group — it's a standard. Everyone here holds themselves and each other accountable. The combination of the platform, the methodology, and the community is what makes this genuinely different.</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">AN</div>
+            <div>
+              <div class="testimonial-name">Amahle N.</div>
+              <div class="testimonial-role">Commodities Trader — Durban</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── BOOK A CONSULTATION ────────────────────────────────────── -->
+  <section class="book" id="book">
+    <div class="book-glow"></div>
+    <div class="container">
+      <div class="book-inner">
+        <div class="section-tag" style="justify-content:center;">Take the Next Step</div>
+        <h2 class="book-heading">Ready to trade with<br><span>conviction?</span></h2>
+        <p class="book-sub">Book a free consultation with our team. We'll assess where you are, where you want to be, and whether Capital Partners is the right fit for your goals.</p>
+        <form class="book-form" onsubmit="handleSubmit(event)">
+          <div class="book-row">
+            <input class="book-input" type="text" placeholder="First Name" required />
+            <input class="book-input" type="text" placeholder="Last Name" required />
+          </div>
+          <input class="book-input" type="email" placeholder="Email Address" required />
+          <input class="book-input" type="tel" placeholder="Phone Number (optional)" />
+          <select class="book-select">
+            <option value="" disabled selected>Your Current Trading Level</option>
+            <option value="beginner">Beginner — less than 6 months</option>
+            <option value="intermediate">Intermediate — 6 months to 2 years</option>
+            <option value="experienced">Experienced — 2+ years</option>
+            <option value="professional">Professional / Full-time Trader</option>
+          </select>
+          <button type="submit" class="book-submit">Request a Consultation →</button>
+        </form>
+        <p class="book-note">No obligation. We respond within 24 hours. Your information is never shared.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ─────────────────────────────────────────────────── -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand-text">Capital Partners</div>
+          <div class="footer-brand-sub">Strategic Trading Group</div>
+          <p class="footer-tagline">Bridging the gap between junior traders and confident, consistent market execution.</p>
+        </div>
+        <div>
+          <div class="footer-col-title">Company</div>
+          <ul class="footer-links">
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#methodology">Methodology</a></li>
+            <li><a href="#platform">Platform</a></li>
+            <li><a href="#testimonials">Members</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Resources</div>
+          <ul class="footer-links">
+            <li><a href="#">Market Analysis</a></li>
+            <li><a href="#">Trading Guides</a></li>
+            <li><a href="#">Economic Calendar</a></li>
+            <li><a href="#">News &amp; Insights</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Connect</div>
+          <ul class="footer-links">
+            <li><a href="#book">Book a Consultation</a></li>
+            <li><a href="mailto:info@capitalpartners.co.za">Contact Us</a></li>
+            <li><a href="#">WhatsApp Community</a></li>
+            <li><a href="#">Instagram</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-copy">© 2026 <span>Capital Partners</span>. All rights reserved.</div>
+        <div class="footer-legal">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Disclaimer</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ─── SCRIPTS ────────────────────────────────────────────────── -->
+  <script>
+    // Nav scroll effect
+    const nav = document.getElementById('mainNav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // Fade-in on scroll
+    const fadeEls = document.querySelectorAll('.fade-in');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    fadeEls.forEach(el => io.observe(el));
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // Form submit handler
+    function handleSubmit(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('.book-submit');
+      btn.textContent = '✓ Request Received — We\'ll be in touch soon.';
+      btn.style.background = 'linear-gradient(135deg, #1d6a35, #34c759)';
+      btn.style.color = '#fff';
+      btn.disabled = true;
+    }
+  </script>
+</body>
+</html>
