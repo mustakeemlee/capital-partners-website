@@ -683,10 +683,10 @@
       backdrop-filter: blur(16px);
       display: flex; flex-direction: column;
       align-items: center; justify-content: center; gap: 48px;
-      opacity: 0; pointer-events: none;
-      transition: opacity 0.3s ease;
+      opacity: 0; pointer-events: none; visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
     }
-    .mobile-menu.open { opacity: 1; pointer-events: auto; }
+    .mobile-menu.open { opacity: 1; pointer-events: auto; visibility: visible; }
     .mobile-close {
       position: absolute; top: 24px; right: 32px;
       background: none; border: none; cursor: pointer;
@@ -1117,7 +1117,7 @@
           </div>
           <input class="book-input" type="email" name="email" placeholder="Email Address" required />
           <input class="book-input" type="tel" name="phone" placeholder="Phone Number (optional)" />
-          <select class="book-select" name="trading_level">
+          <select class="book-select" name="trading_level" required>
             <option value="" disabled selected>Your Current Trading Level</option>
             <option value="beginner">Beginner — less than 6 months</option>
             <option value="intermediate">Intermediate — 6 months to 2 years</option>
@@ -1168,13 +1168,13 @@
             <li><a href="mailto:info@capitalpartners.co.za">Contact Us</a></li>
             <li>
               <!-- PLACEHOLDER: replace 27000000000 with real number (international format, no + or spaces) -->
-              <a href="https://wa.me/27714005671" target="_blank" rel="noopener" class="footer-link-social">
+              <a href="https://wa.me/27714005671" target="_blank" rel="noopener noreferrer" class="footer-link-social">
                 WhatsApp <span class="footer-soon-tag">Soon</span>
               </a>
             </li>
             <li>
               <!-- PLACEHOLDER: replace capitalpartners with real Instagram handle -->
-              <a href="https://instagram.com/capitalpartners" target="_blank" rel="noopener" class="footer-link-social">
+              <a href="https://instagram.com/capitalpartners" target="_blank" rel="noopener noreferrer" class="footer-link-social">
                 Instagram <span class="footer-soon-tag">Soon</span>
               </a>
             </li>
@@ -1212,7 +1212,9 @@
     // Smooth scroll for anchor links
     document.querySelectorAll('a[href^="#"]').forEach(a => {
       a.addEventListener('click', e => {
-        const target = document.querySelector(a.getAttribute('href'));
+        const href = a.getAttribute('href');
+        if (href === '#') return;
+        const target = document.querySelector(href);
         if (target) {
           e.preventDefault();
           target.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -1229,14 +1231,24 @@
       a.addEventListener('click', () => mobileMenu.classList.remove('open'));
     });
 
-    // Legal modals
+    // Legal modals — iOS Safari needs position:fixed trick to actually lock scroll
     function openModal(id) {
-      document.getElementById('modal-' + id).classList.add('open');
+      const scrollY = window.scrollY;
+      document.body.dataset.scrollY = scrollY;
       document.body.style.overflow = 'hidden';
+      document.body.style.position = 'fixed';
+      document.body.style.top = '-' + scrollY + 'px';
+      document.body.style.width = '100%';
+      document.getElementById('modal-' + id).classList.add('open');
     }
     function closeModal(id) {
-      document.getElementById('modal-' + id).classList.remove('open');
+      const scrollY = parseInt(document.body.dataset.scrollY || '0', 10);
       document.body.style.overflow = '';
+      document.body.style.position = '';
+      document.body.style.top = '';
+      document.body.style.width = '';
+      window.scrollTo(0, scrollY);
+      document.getElementById('modal-' + id).classList.remove('open');
     }
 
     // Form submit handler
@@ -1252,7 +1264,10 @@
       errorEl.style.display = 'none';
 
       try {
-        const res  = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: new FormData(form) });
+        const controller = new AbortController();
+        const timeoutId  = setTimeout(() => controller.abort(), 15000);
+        const res  = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: new FormData(form), signal: controller.signal });
+        clearTimeout(timeoutId);
         const data = await res.json();
         if (data.success) {
           btn.textContent = '✓ Request Received — We\'ll be in touch soon.';
@@ -1261,7 +1276,8 @@
         } else {
           throw new Error(data.message || 'Submission failed');
         }
-      } catch {
+      } catch (err) {
+        console.error('Form submission error:', err);
         btn.textContent = originalText;
         btn.disabled = false;
         errorEl.style.display = 'block';
