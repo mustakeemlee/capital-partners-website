@@ -605,6 +605,46 @@
     .fade-in-delay-3 { transition-delay: 0.3s; }
     .fade-in-delay-4 { transition-delay: 0.4s; }
 
+    /* ─── HAMBURGER ────────────────────────────────────────────────── */
+    .hamburger {
+      display: none;
+      background: none; border: none; cursor: pointer;
+      color: var(--gold); font-size: 24px; padding: 4px 8px;
+      line-height: 1;
+    }
+    @media (max-width: 768px) {
+      .hamburger { display: block; }
+    }
+
+    /* ─── MOBILE MENU ───────────────────────────────────────────────── */
+    .mobile-menu {
+      position: fixed; inset: 0; z-index: 200;
+      background: rgba(8,8,16,0.98);
+      backdrop-filter: blur(16px);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 48px;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .mobile-menu.open { opacity: 1; pointer-events: auto; }
+    .mobile-close {
+      position: absolute; top: 24px; right: 32px;
+      background: none; border: none; cursor: pointer;
+      color: var(--gold); font-size: 26px; line-height: 1;
+      transition: opacity var(--transition);
+    }
+    .mobile-close:hover { opacity: 0.7; }
+    .mobile-nav-links {
+      display: flex; flex-direction: column; align-items: center; gap: 36px;
+    }
+    .mobile-nav-links a {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px; font-weight: 600; color: #fff;
+      letter-spacing: 0.04em; transition: color var(--transition);
+    }
+    .mobile-nav-links a:hover { color: var(--gold-light); }
+    .mobile-book-btn { font-size: 13px !important; }
+
     /* ─── RESPONSIVE ────────────────────────────────────────────────── */
     @media (max-width: 1024px) {
       .about-grid,
@@ -648,8 +688,21 @@
       <div class="nav-cta">
         <a href="#book" class="btn btn-outline" style="padding:10px 24px;font-size:11px;">Book a Call</a>
       </div>
+      <button class="hamburger" id="hamburger" aria-label="Open menu">&#9776;</button>
     </div>
   </nav>
+
+  <!-- ─── MOBILE MENU OVERLAY ──────────────────────────────────── -->
+  <div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Navigation menu">
+    <button class="mobile-close" id="mobileClose" aria-label="Close menu">&#10005;</button>
+    <nav class="mobile-nav-links">
+      <a href="#about">About</a>
+      <a href="#methodology">Methodology</a>
+      <a href="#platform">Platform</a>
+      <a href="#testimonials">Members</a>
+    </nav>
+    <a href="#book" class="btn btn-gold mobile-book-btn">Book a Call</a>
+  </div>
 
   <!-- ─── HERO ───────────────────────────────────────────────────── -->
   <section class="hero" id="hero">
@@ -1094,6 +1147,15 @@
           target.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
       });
+    });
+
+    // Mobile menu
+    const mobileMenu  = document.getElementById('mobileMenu');
+    const hamburger   = document.getElementById('hamburger');
+    hamburger.addEventListener('click', () => mobileMenu.classList.add('open'));
+    document.getElementById('mobileClose').addEventListener('click', () => mobileMenu.classList.remove('open'));
+    mobileMenu.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => mobileMenu.classList.remove('open'));
     });
 
     // Form submit handler
