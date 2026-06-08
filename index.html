@@ -717,6 +717,7 @@
     }
     @media (max-width: 768px) {
       .nav-links { display: none; }
+      .nav-cta { display: none; }
       .container { padding: 0 20px; }
       .book-row { grid-template-columns: 1fr; }
       .hero-badges { flex-direction: column; gap: 24px; }
@@ -1111,12 +1112,12 @@
           <input type="hidden" name="subject" value="New Consultation Request — Capital Partners" />
           <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" />
           <div class="book-row">
-            <input class="book-input" type="text" placeholder="First Name" required />
-            <input class="book-input" type="text" placeholder="Last Name" required />
+            <input class="book-input" type="text" name="first_name" placeholder="First Name" required />
+            <input class="book-input" type="text" name="last_name" placeholder="Last Name" required />
           </div>
-          <input class="book-input" type="email" placeholder="Email Address" required />
-          <input class="book-input" type="tel" placeholder="Phone Number (optional)" />
-          <select class="book-select">
+          <input class="book-input" type="email" name="email" placeholder="Email Address" required />
+          <input class="book-input" type="tel" name="phone" placeholder="Phone Number (optional)" />
+          <select class="book-select" name="trading_level">
             <option value="" disabled selected>Your Current Trading Level</option>
             <option value="beginner">Beginner — less than 6 months</option>
             <option value="intermediate">Intermediate — 6 months to 2 years</option>
