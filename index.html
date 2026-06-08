@@ -994,6 +994,9 @@
         <h2 class="book-heading">Ready to trade with<br><span>conviction?</span></h2>
         <p class="book-sub">Book a free consultation with our team. We'll assess where you are, where you want to be, and whether Capital Partners is the right fit for your goals.</p>
         <form class="book-form" onsubmit="handleSubmit(event)">
+          <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_KEY" />
+          <input type="hidden" name="subject" value="New Consultation Request — Capital Partners" />
+          <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" />
           <div class="book-row">
             <input class="book-input" type="text" placeholder="First Name" required />
             <input class="book-input" type="text" placeholder="Last Name" required />
@@ -1009,6 +1012,9 @@
           </select>
           <button type="submit" class="book-submit">Request a Consultation →</button>
         </form>
+        <p id="form-error" style="display:none;color:#ff453a;font-size:13px;text-align:center;margin-top:8px;">
+          Something went wrong — please email us at <a href="mailto:info@capitalpartners.co.za" style="color:var(--gold);">info@capitalpartners.co.za</a>
+        </p>
         <p class="book-note">No obligation. We respond within 24 hours. Your information is never shared.</p>
       </div>
     </div>
@@ -1091,13 +1097,32 @@
     });
 
     // Form submit handler
-    function handleSubmit(e) {
+    async function handleSubmit(e) {
       e.preventDefault();
-      const btn = e.target.querySelector('.book-submit');
-      btn.textContent = '✓ Request Received — We\'ll be in touch soon.';
-      btn.style.background = 'linear-gradient(135deg, #1d6a35, #34c759)';
-      btn.style.color = '#fff';
+      const form = e.target;
+      const btn  = form.querySelector('.book-submit');
+      const errorEl = document.getElementById('form-error');
+      const originalText = btn.textContent;
+
+      btn.textContent = 'Sending…';
       btn.disabled = true;
+      errorEl.style.display = 'none';
+
+      try {
+        const res  = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: new FormData(form) });
+        const data = await res.json();
+        if (data.success) {
+          btn.textContent = '✓ Request Received — We\'ll be in touch soon.';
+          btn.style.background = 'linear-gradient(135deg, #1d6a35, #34c759)';
+          btn.style.color = '#fff';
+        } else {
+          throw new Error(data.message || 'Submission failed');
+        }
+      } catch {
+        btn.textContent = originalText;
+        btn.disabled = false;
+        errorEl.style.display = 'block';
+      }
     }
   </script>
 </body>
