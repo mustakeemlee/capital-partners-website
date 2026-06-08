@@ -612,6 +612,48 @@
     }
     .footer-link-social:hover { color: var(--text-body); }
 
+    /* ─── MODALS ────────────────────────────────────────────────────── */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 300;
+      background: rgba(0,0,0,0.75);
+      display: flex; align-items: center; justify-content: center;
+      padding: 24px;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .modal-backdrop.open { opacity: 1; pointer-events: auto; }
+    .modal-panel {
+      background: var(--navy-2); border: 1px solid var(--border-mid);
+      border-radius: var(--radius-lg);
+      width: 100%; max-width: 680px; max-height: 80vh;
+      display: flex; flex-direction: column; overflow: hidden;
+    }
+    .modal-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 24px 28px; border-bottom: 1px solid var(--border); flex-shrink: 0;
+    }
+    .modal-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px; font-weight: 700; color: #fff;
+    }
+    .modal-close {
+      background: none; border: none; cursor: pointer;
+      color: var(--text-muted); font-size: 20px; line-height: 1;
+      transition: color var(--transition);
+    }
+    .modal-close:hover { color: var(--gold); }
+    .modal-body {
+      padding: 28px; overflow-y: auto;
+      color: var(--text-body); font-size: 14px; line-height: 1.8;
+    }
+    .modal-body h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 16px; color: #fff; margin: 20px 0 8px;
+    }
+    .modal-body p { margin-bottom: 12px; }
+    .modal-body a { color: var(--gold); }
+    .modal-body strong { color: #fff; }
+
     /* ─── ANIMATIONS ────────────────────────────────────────────────── */
     .fade-in {
       opacity: 0; transform: translateY(30px);
@@ -1141,9 +1183,9 @@
       <div class="footer-bottom">
         <div class="footer-copy">© 2026 <span>Capital Partners</span>. All rights reserved.</div>
         <div class="footer-legal">
-          <a href="#">Privacy Policy</a>
-          <a href="#">Terms of Service</a>
-          <a href="#">Disclaimer</a>
+          <a href="#" onclick="openModal('privacy'); return false;">Privacy Policy</a>
+          <a href="#" onclick="openModal('terms'); return false;">Terms of Service</a>
+          <a href="#" onclick="openModal('disclaimer'); return false;">Disclaimer</a>
         </div>
       </div>
     </div>
@@ -1186,6 +1228,16 @@
       a.addEventListener('click', () => mobileMenu.classList.remove('open'));
     });
 
+    // Legal modals
+    function openModal(id) {
+      document.getElementById('modal-' + id).classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal(id) {
+      document.getElementById('modal-' + id).classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
     // Form submit handler
     async function handleSubmit(e) {
       e.preventDefault();
@@ -1215,5 +1267,72 @@
       }
     }
   </script>
+
+  <!-- ─── LEGAL MODALS ──────────────────────────────────────────── -->
+
+  <!-- Privacy Policy -->
+  <div class="modal-backdrop" id="modal-privacy" onclick="closeModal('privacy')">
+    <div class="modal-panel" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h3 class="modal-title">Privacy Policy</h3>
+        <button class="modal-close" onclick="closeModal('privacy')" aria-label="Close">&#10005;</button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Last updated: June 2026</strong></p>
+        <p>Capital Partners ("we", "us", "our") is committed to protecting your personal information in accordance with the Protection of Personal Information Act (POPIA) of South Africa.</p>
+        <h4>Information We Collect</h4>
+        <p>We collect information you provide directly to us, including your name, email address, phone number, and trading experience level when you submit a consultation request.</p>
+        <h4>How We Use Your Information</h4>
+        <p>We use the information we collect to respond to your consultation request, communicate with you about our services, and improve our offerings. We do not sell or share your personal information with third parties.</p>
+        <h4>Data Security</h4>
+        <p>We implement appropriate technical and organisational measures to protect your personal information against unauthorised access, alteration, disclosure, or destruction.</p>
+        <h4>Your Rights</h4>
+        <p>Under POPIA, you have the right to access, correct, or request deletion of your personal information. To exercise these rights, contact us at <a href="mailto:info@capitalpartners.co.za">info@capitalpartners.co.za</a>.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Terms of Service -->
+  <div class="modal-backdrop" id="modal-terms" onclick="closeModal('terms')">
+    <div class="modal-panel" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h3 class="modal-title">Terms of Service</h3>
+        <button class="modal-close" onclick="closeModal('terms')" aria-label="Close">&#10005;</button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Last updated: June 2026</strong></p>
+        <p>By accessing and using the Capital Partners website and services, you agree to be bound by these Terms of Service.</p>
+        <h4>Services</h4>
+        <p>Capital Partners provides trading education, mentorship, and market intelligence tools. Our services are intended for educational purposes and do not constitute financial advice.</p>
+        <h4>Eligibility</h4>
+        <p>You must be 18 years or older to use our services. By accessing our website, you confirm that you meet this requirement.</p>
+        <h4>Intellectual Property</h4>
+        <p>All content, methodologies, tools, and materials provided by Capital Partners are proprietary and may not be reproduced, distributed, or used without express written permission.</p>
+        <h4>Limitation of Liability</h4>
+        <p>Capital Partners shall not be liable for any financial losses incurred as a result of using our educational content or market intelligence tools. Use of our services is entirely at your own risk.</p>
+        <h4>Governing Law</h4>
+        <p>These terms are governed by the laws of the Republic of South Africa. Any disputes shall be subject to the jurisdiction of South African courts.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Disclaimer -->
+  <div class="modal-backdrop" id="modal-disclaimer" onclick="closeModal('disclaimer')">
+    <div class="modal-panel" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h3 class="modal-title">Disclaimer</h3>
+        <button class="modal-close" onclick="closeModal('disclaimer')" aria-label="Close">&#10005;</button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Financial Services Disclaimer</strong></p>
+        <p>Capital Partners is an educational trading group and does not hold a Financial Services Provider (FSP) licence under the Financial Advisory and Intermediary Services (FAIS) Act of South Africa.</p>
+        <p>All content, analysis, market bias indicators, and information provided by Capital Partners — including but not limited to our Market Intelligence Platform, trading methodology, and mentorship sessions — are for <strong>educational and informational purposes only</strong>.</p>
+        <p>Nothing on this website or within our services constitutes financial advice, investment advice, trading advice, or any other form of advice. You should not treat any content as such.</p>
+        <p><strong>Trading financial instruments involves significant risk of loss and is not suitable for all investors.</strong> Past performance is not indicative of future results. You are solely responsible for your own trading decisions and any financial outcomes that result from them.</p>
+        <p>Always consult a licensed financial advisor before making any investment decisions.</p>
+      </div>
+    </div>
+  </div>
+
 </body>
 </html>
