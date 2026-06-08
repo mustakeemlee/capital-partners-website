@@ -594,6 +594,24 @@
     .footer-legal a { font-size: 12px; color: var(--text-muted); transition: color var(--transition); }
     .footer-legal a:hover { color: var(--gold-light); }
 
+    /* ─── COMING SOON ───────────────────────────────────────────────── */
+    .footer-link-soon {
+      font-size: 13px; color: var(--text-muted);
+      display: flex; align-items: center; gap: 6px; cursor: default;
+    }
+    .footer-soon-tag {
+      font-size: 9px; font-weight: 600;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--gold-dim); border: 1px solid var(--border);
+      padding: 2px 6px; border-radius: 2px; flex-shrink: 0;
+    }
+    .footer-link-social {
+      font-size: 13px; color: var(--text-muted);
+      display: flex; align-items: center; gap: 6px;
+      transition: color var(--transition);
+    }
+    .footer-link-social:hover { color: var(--text-body); }
+
     /* ─── ANIMATIONS ────────────────────────────────────────────────── */
     .fade-in {
       opacity: 0; transform: translateY(30px);
@@ -1094,10 +1112,10 @@
         <div>
           <div class="footer-col-title">Resources</div>
           <ul class="footer-links">
-            <li><a href="#">Market Analysis</a></li>
-            <li><a href="#">Trading Guides</a></li>
-            <li><a href="#">Economic Calendar</a></li>
-            <li><a href="#">News &amp; Insights</a></li>
+            <li><span class="footer-link-soon">Market Analysis <span class="footer-soon-tag">Soon</span></span></li>
+            <li><span class="footer-link-soon">Trading Guides <span class="footer-soon-tag">Soon</span></span></li>
+            <li><span class="footer-link-soon">Economic Calendar <span class="footer-soon-tag">Soon</span></span></li>
+            <li><span class="footer-link-soon">News &amp; Insights <span class="footer-soon-tag">Soon</span></span></li>
           </ul>
         </div>
         <div>
