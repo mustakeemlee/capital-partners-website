@@ -1286,7 +1286,7 @@
       document.body.style.position = '';
       document.body.style.top = '';
       document.body.style.width = '';
-      if (restoreScroll) window.scrollTo(0, scrollY);
+      if (restoreScroll) window.scrollTo({ top: scrollY, left: 0, behavior: 'instant' });
       document.getElementById('modal-' + id).classList.remove('open');
     }
 
