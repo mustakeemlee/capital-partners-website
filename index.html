@@ -4,6 +4,23 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Capital Partners — Trade With Conviction</title>
+  <meta name="description" content="Live market intelligence, AI-powered insights, and a structured trading methodology for serious traders. Book a free consultation with Capital Partners." />
+
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Capital Partners" />
+  <meta property="og:title" content="Capital Partners — Trade With Conviction" />
+  <meta property="og:description" content="Live market intelligence, AI-powered insights, and a structured trading methodology for serious traders." />
+  <meta property="og:image" content="https://capitalpartners.co.za/og-image.png" />
+  <meta property="og:url" content="https://capitalpartners.co.za/" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Capital Partners — Trade With Conviction" />
+  <meta name="twitter:description" content="Live market intelligence, AI-powered insights, and a structured trading methodology for serious traders." />
+  <meta name="twitter:image" content="https://capitalpartners.co.za/og-image.png" />
+
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     /* ─── RESET & BASE ─────────────────────────────────────────────── */
@@ -489,6 +506,38 @@
     .testimonial-stars { display: flex; gap: 3px; margin-bottom: 4px; }
     .testimonial-stars span { font-size: 12px; color: var(--gold); }
 
+    /* ─── FAQ ───────────────────────────────────────────────────────── */
+    .faq { padding: 120px 0; background: var(--navy-2); }
+    .faq-header { text-align: center; max-width: 580px; margin: 0 auto 56px; }
+    .faq-header .divider { margin: 20px auto 0; }
+    .faq-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(30px, 3.5vw, 46px); font-weight: 700; color: #fff;
+    }
+    .faq-list { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+    .faq-item {
+      border: 1px solid var(--border); border-radius: var(--radius-md);
+      background: var(--navy-card); overflow: hidden; transition: var(--transition);
+    }
+    .faq-item:hover { border-color: var(--gold-dim); }
+    .faq-question {
+      width: 100%; display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; padding: 22px 26px; background: none; border: none; cursor: pointer;
+      text-align: left; font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 600; color: #fff;
+    }
+    .faq-question-icon {
+      flex-shrink: 0; width: 20px; height: 20px; position: relative; color: var(--gold);
+      transition: transform 0.25s ease;
+    }
+    .faq-item.open .faq-question-icon { transform: rotate(45deg); }
+    .faq-answer {
+      max-height: 0; overflow: hidden; transition: max-height 0.3s ease;
+    }
+    .faq-answer p {
+      padding: 0 26px 22px; font-size: 14px; line-height: 1.7; color: var(--text-body);
+    }
+    .faq-answer a { color: var(--gold); }
+
     /* ─── CTA / BOOK ────────────────────────────────────────────────── */
     .book {
       padding: 120px 0;
@@ -745,6 +794,7 @@
         <li><a href="#methodology">Methodology</a></li>
         <li><a href="#platform">Platform</a></li>
         <li><a href="#testimonials">Members</a></li>
+        <li><a href="#faq">FAQ</a></li>
       </ul>
       <div class="nav-cta">
         <a href="#book" class="btn btn-outline" style="padding:10px 24px;font-size:11px;">Book a Call</a>
@@ -761,6 +811,7 @@
       <a href="#methodology">Methodology</a>
       <a href="#platform">Platform</a>
       <a href="#testimonials">Members</a>
+      <a href="#faq">FAQ</a>
     </nav>
     <a href="#book" class="btn btn-gold mobile-book-btn">Book a Call</a>
   </div>
@@ -1120,6 +1171,64 @@
     </div>
   </section>
 
+  <!-- ─── FAQ ────────────────────────────────────────────────────── -->
+  <section class="faq" id="faq">
+    <div class="container">
+      <div class="faq-header fade-in">
+        <div class="section-tag" style="justify-content:center;">Common Questions</div>
+        <h2 class="faq-heading">Before You Book.</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item fade-in">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            How much does membership cost?
+            <span class="faq-question-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Pricing is tailored to your goals and current experience level, so we walk through what fits during your free consultation rather than quoting a one-size-fits-all number here.</p>
+          </div>
+        </div>
+        <div class="faq-item fade-in">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            I'm new to trading — is this for me?
+            <span class="faq-question-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Yes. Our methodology and mentorship are built to meet you where you are, whether you're just starting out or refining years of experience — the consultation call is where we work out the right starting point for you.</p>
+          </div>
+        </div>
+        <div class="faq-item fade-in">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            Is this financial advice or a signal service?
+            <span class="faq-question-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>No. Capital Partners is an educational trading group and does not hold a Financial Services Provider licence. Everything we provide, including our Market Intelligence Platform, is for educational and informational purposes only — not financial advice. See our <a href="#" onclick="openModal('disclaimer'); return false;">Disclaimer</a> for full details.</p>
+          </div>
+        </div>
+        <div class="faq-item fade-in">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            Do you place trades on my behalf?
+            <span class="faq-question-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>No — we don't manage funds or execute trades for you. We provide education, mentorship, and market intelligence tools; all trading decisions and execution remain entirely your own.</p>
+          </div>
+        </div>
+        <div class="faq-item fade-in">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            What happens after I book a consultation?
+            <span class="faq-question-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>We'll assess where you are, where you want to be, and walk you through the methodology and platform together — then figure out whether Capital Partners is the right fit for your goals. No obligation.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ─── BOOK A CONSULTATION ────────────────────────────────────── -->
   <section class="book" id="book">
     <div class="book-glow"></div>
@@ -1151,6 +1260,7 @@
           Something went wrong — please email us at <a href="mailto:info@capitalpartners.co.za" style="color:var(--gold);">info@capitalpartners.co.za</a>
         </p>
         <p class="book-note">No obligation. We respond within 24 hours. Your information is never shared.</p>
+        <p class="book-note">By submitting this form, you agree to our <a href="#" onclick="openModal('privacy'); return false;" style="color:var(--gold);">Privacy Policy</a>.</p>
       </div>
     </div>
   </section>
@@ -1288,6 +1398,26 @@
       document.body.style.width = '';
       if (restoreScroll) window.scrollTo({ top: scrollY, left: 0, behavior: 'instant' });
       document.getElementById('modal-' + id).classList.remove('open');
+    }
+
+    // FAQ accordion
+    function toggleFaq(btn) {
+      const item = btn.closest('.faq-item');
+      const answer = item.querySelector('.faq-answer');
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(other => {
+        if (other !== item) {
+          other.classList.remove('open');
+          other.querySelector('.faq-answer').style.maxHeight = '';
+        }
+      });
+      if (isOpen) {
+        item.classList.remove('open');
+        answer.style.maxHeight = '';
+      } else {
+        item.classList.add('open');
+        answer.style.maxHeight = answer.scrollHeight + 'px';
+      }
     }
 
     // Form submit handler
@@ -1449,5 +1579,6 @@
     </div>
   </div>
 
+  <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
