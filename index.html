@@ -1280,13 +1280,13 @@
       document.body.style.width = '100%';
       document.getElementById('modal-' + id).classList.add('open');
     }
-    function closeModal(id) {
+    function closeModal(id, restoreScroll = true) {
       const scrollY = parseInt(document.body.dataset.scrollY || '0', 10);
       document.body.style.overflow = '';
       document.body.style.position = '';
       document.body.style.top = '';
       document.body.style.width = '';
-      window.scrollTo(0, scrollY);
+      if (restoreScroll) window.scrollTo(0, scrollY);
       document.getElementById('modal-' + id).classList.remove('open');
     }
 
@@ -1402,7 +1402,7 @@
       <div class="modal-body">
         <p>A conversational AI market assistant with access to live market data — ask about any instrument, economic event, or headline and get a grounded, real-time answer.</p>
         <p>Every trading day also brings an AI-generated market briefing covering forex, indices, commodities, and crypto, plus deep-dive AI analysis available for individual instruments and major economic releases.</p>
-        <p style="margin-top:20px;"><a href="#book" onclick="closeModal('ai-analysis')">Get member access →</a></p>
+        <p style="margin-top:20px;"><a href="#book" onclick="closeModal('ai-analysis', false)">Get member access →</a></p>
       </div>
     </div>
   </div>
@@ -1416,7 +1416,7 @@
       </div>
       <div class="modal-body">
         <p>Members get access to a growing library of induction videos and financial education resources — built to shorten the learning curve, reinforce our trading methodology, and give you a reference to return to as you grow.</p>
-        <p style="margin-top:20px;"><a href="#book" onclick="closeModal('trading-guides')">Get member access →</a></p>
+        <p style="margin-top:20px;"><a href="#book" onclick="closeModal('trading-guides', false)">Get member access →</a></p>
       </div>
     </div>
   </div>
@@ -1430,7 +1430,7 @@
       </div>
       <div class="modal-body">
         <p>A live, interactive calendar tracking the market-moving events that matter — NFP, CPI, Retail Sales, PMI, and FOMC — with official release dates and a sentiment-driven bias reading for each event, so you always know what's coming and how it's likely to move the market.</p>
-        <p style="margin-top:20px;"><a href="#book" onclick="closeModal('economic-calendar')">Get member access →</a></p>
+        <p style="margin-top:20px;"><a href="#book" onclick="closeModal('economic-calendar', false)">Get member access →</a></p>
       </div>
     </div>
   </div>
@@ -1444,7 +1444,7 @@
       </div>
       <div class="modal-body">
         <p>A continuously updated news feed pulled from major financial sources, automatically scored for sentiment and linked to the instruments it affects — so you spend less time hunting for context and more time acting on it.</p>
-        <p style="margin-top:20px;"><a href="#book" onclick="closeModal('news-insights')">Get member access →</a></p>
+        <p style="margin-top:20px;"><a href="#book" onclick="closeModal('news-insights', false)">Get member access →</a></p>
       </div>
     </div>
   </div>
