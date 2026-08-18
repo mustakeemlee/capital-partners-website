@@ -1176,10 +1176,10 @@
         <div>
           <div class="footer-col-title">Resources</div>
           <ul class="footer-links">
-            <li><a href="#platform">AI Market Analysis</a></li>
-            <li><a href="#platform">Trading Guides</a></li>
-            <li><a href="#platform">Economic Calendar</a></li>
-            <li><a href="#platform">News &amp; Insights</a></li>
+            <li><a href="#" onclick="openModal('ai-analysis'); return false;">AI Market Analysis</a></li>
+            <li><a href="#" onclick="openModal('trading-guides'); return false;">Trading Guides</a></li>
+            <li><a href="#" onclick="openModal('economic-calendar'); return false;">Economic Calendar</a></li>
+            <li><a href="#" onclick="openModal('news-insights'); return false;">News &amp; Insights</a></li>
           </ul>
         </div>
         <div>
@@ -1386,6 +1386,65 @@
         <p>Nothing on this website or within our services constitutes financial advice, investment advice, trading advice, or any other form of advice. You should not treat any content as such.</p>
         <p><strong>Trading financial instruments involves significant risk of loss and is not suitable for all investors.</strong> Past performance is not indicative of future results. You are solely responsible for your own trading decisions and any financial outcomes that result from them.</p>
         <p>Always consult a licensed financial advisor before making any investment decisions.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── RESOURCE OVERVIEW MODALS ──────────────────────────────── -->
+
+  <!-- AI Market Analysis -->
+  <div class="modal-backdrop" id="modal-ai-analysis" onclick="closeModal('ai-analysis')">
+    <div class="modal-panel" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h3 class="modal-title">AI Market Analysis</h3>
+        <button class="modal-close" onclick="closeModal('ai-analysis')" aria-label="Close">&#10005;</button>
+      </div>
+      <div class="modal-body">
+        <p>A conversational AI market assistant with access to live market data — ask about any instrument, economic event, or headline and get a grounded, real-time answer.</p>
+        <p>Every trading day also brings an AI-generated market briefing covering forex, indices, commodities, and crypto, plus deep-dive AI analysis available for individual instruments and major economic releases.</p>
+        <p style="margin-top:20px;"><a href="#book" onclick="closeModal('ai-analysis')">Get member access →</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Trading Guides -->
+  <div class="modal-backdrop" id="modal-trading-guides" onclick="closeModal('trading-guides')">
+    <div class="modal-panel" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h3 class="modal-title">Trading Guides</h3>
+        <button class="modal-close" onclick="closeModal('trading-guides')" aria-label="Close">&#10005;</button>
+      </div>
+      <div class="modal-body">
+        <p>Members get access to a growing library of induction videos and financial education resources — built to shorten the learning curve, reinforce our trading methodology, and give you a reference to return to as you grow.</p>
+        <p style="margin-top:20px;"><a href="#book" onclick="closeModal('trading-guides')">Get member access →</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Economic Calendar -->
+  <div class="modal-backdrop" id="modal-economic-calendar" onclick="closeModal('economic-calendar')">
+    <div class="modal-panel" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h3 class="modal-title">Economic Calendar</h3>
+        <button class="modal-close" onclick="closeModal('economic-calendar')" aria-label="Close">&#10005;</button>
+      </div>
+      <div class="modal-body">
+        <p>A live, interactive calendar tracking the market-moving events that matter — NFP, CPI, Retail Sales, PMI, and FOMC — with official release dates and a sentiment-driven bias reading for each event, so you always know what's coming and how it's likely to move the market.</p>
+        <p style="margin-top:20px;"><a href="#book" onclick="closeModal('economic-calendar')">Get member access →</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- News & Insights -->
+  <div class="modal-backdrop" id="modal-news-insights" onclick="closeModal('news-insights')">
+    <div class="modal-panel" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h3 class="modal-title">News &amp; Insights</h3>
+        <button class="modal-close" onclick="closeModal('news-insights')" aria-label="Close">&#10005;</button>
+      </div>
+      <div class="modal-body">
+        <p>A continuously updated news feed pulled from major financial sources, automatically scored for sentiment and linked to the instruments it affects — so you spend less time hunting for context and more time acting on it.</p>
+        <p style="margin-top:20px;"><a href="#book" onclick="closeModal('news-insights')">Get member access →</a></p>
       </div>
     </div>
   </div>
