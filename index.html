@@ -797,7 +797,7 @@
           </div>
           <div class="hero-badge-sep"></div>
           <div class="hero-badge">
-            <span class="hero-badge-num">13<span>+</span></span>
+            <span class="hero-badge-num" id="hero-instrument-count">17<span>+</span></span>
             <span class="hero-badge-label">Live Instruments</span>
           </div>
           <div class="hero-badge-sep"></div>
@@ -1027,16 +1027,16 @@
               </div>
               <div class="app-instrument">
                 <div class="app-inst-header">
-                  <span class="app-inst-name">USD/CAD</span>
-                  <span class="app-inst-bias bear">Bearish</span>
+                  <span class="app-inst-name">BTC/USD</span>
+                  <span class="app-inst-bias bull">Bullish</span>
                 </div>
-                <div class="app-inst-bar"><div class="app-inst-fill" style="width:55%;background:linear-gradient(90deg,#7a1a1a,#ff453a);"></div></div>
-                <div class="app-inst-conf">Confidence: 55%</div>
+                <div class="app-inst-bar"><div class="app-inst-fill" style="width:69%;"></div></div>
+                <div class="app-inst-conf">Confidence: 69%</div>
               </div>
             </div>
             <div style="margin-top:16px;padding-top:16px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;">
               <span style="font-size:10px;color:var(--text-muted);">● Live  •  Updated 2 min ago</span>
-              <span style="font-size:10px;color:var(--gold);letter-spacing:0.1em;">13 INSTRUMENTS TRACKED</span>
+              <span style="font-size:10px;color:var(--gold);letter-spacing:0.1em;" id="mockup-instrument-count">17 INSTRUMENTS TRACKED</span>
             </div>
           </div>
         </div>
@@ -1194,6 +1194,24 @@
 
   <!-- ─── SCRIPTS ────────────────────────────────────────────────── -->
   <script>
+    // Live instrument count — falls back to the hardcoded value above on any failure
+    (function () {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 8000);
+      fetch('https://market-bias-app.onrender.com/api/status', { signal: controller.signal })
+        .then(res => res.ok ? res.json() : Promise.reject())
+        .then(data => {
+          const count = data && data.instruments;
+          if (!Number.isFinite(count) || count <= 0) return;
+          const heroEl = document.getElementById('hero-instrument-count');
+          if (heroEl && heroEl.firstChild) heroEl.firstChild.textContent = String(count);
+          const mockupEl = document.getElementById('mockup-instrument-count');
+          if (mockupEl) mockupEl.textContent = count + ' INSTRUMENTS TRACKED';
+        })
+        .catch(() => {})
+        .finally(() => clearTimeout(timeout));
+    })();
+
     // Nav scroll effect
     const nav = document.getElementById('mainNav');
     window.addEventListener('scroll', () => {
