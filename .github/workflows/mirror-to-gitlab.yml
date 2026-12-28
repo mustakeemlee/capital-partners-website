@@ -28,12 +28,13 @@ jobs:
       - name: Push to GitLab
         env:
           GITLAB_TOKEN: ${{ secrets.GITLAB_TOKEN }}
+          GITLAB_USERNAME: ${{ secrets.GITLAB_USERNAME }}
           GITLAB_REPO_URL: https://gitlab.com/allangray-group/capital-partners-website.git
         run: |
           set -euo pipefail
 
           if [ -z "${GITLAB_TOKEN}" ]; then
-            echo "::error::GITLAB_TOKEN secret is not set. Create a GitLab project access token with the write_repository scope and add it as a GitHub Actions secret named GITLAB_TOKEN."
+            echo "::error::GITLAB_TOKEN secret is not set. Create a free GitLab personal access token with the write_repository scope (or a project deploy token) and add it as a GitHub Actions secret named GITLAB_TOKEN. For a deploy token, also add its username as GITLAB_USERNAME."
             exit 1
           fi
 
@@ -42,7 +43,7 @@ jobs:
           cat > "$askpass" <<'EOF'
           #!/bin/sh
           case "$1" in
-            *Username*) echo "oauth2" ;;
+            *Username*) echo "${GITLAB_USERNAME:-oauth2}" ;;
             *Password*) echo "${GITLAB_TOKEN}" ;;
           esac
           EOF
