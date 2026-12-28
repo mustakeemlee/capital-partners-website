@@ -64,6 +64,7 @@ Four inline behaviours at the bottom of `index.html`:
 - `npm run test:app` — Playwright tests in `tests/app.spec.js` (browser UI, API interception, form routing). Locally use `PLAYWRIGHT_CHANNEL=chrome npm run test:app` to reuse installed Chrome.
 - `npm run test:external` — live routing checks in `tests/external-routing.test.js` for the status API, login page, Web3Forms and Google Fonts; `SITE_ORIGIN` defaults to `https://capitalpartners.co.za`.
 - `.gitlab-ci.yml` runs both jobs on merge requests and every push to the default branch (merged commits). The Market Bias backend's `ALLOWED_ORIGINS` must include `SITE_ORIGIN`.
+- `.github/workflows/mirror-to-gitlab.yml` mirrors pushes to GitHub `main` to GitLab `main`; it requires a GitHub Actions secret `GITLAB_TOKEN` containing a GitLab project access token with `write_repository` scope.
 
 ---
 
