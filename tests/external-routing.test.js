@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
-const REQUEST_TIMEOUT_MS = 60_000;
+const REQUEST_TIMEOUT_MS = 90_000;
 const SITE_ORIGIN = process.env.SITE_ORIGIN || 'https://mustakeemlee.github.io';
 
 function extract(pattern, label) {
