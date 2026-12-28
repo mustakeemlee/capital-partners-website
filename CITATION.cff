@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you reference this website or repository, please cite it as below."
+type: software
+title: "Capital Partners Website"
+version: 1.0.0
+date-released: 2026-12-28
+authors:
+  - name: "Capital Partners"
+    website: "https://capitalpartners.co.za"
+repository-code: "https://github.com/mustakeemlee/capital-partners-website"
+url: "https://mustakeemlee.github.io/capital-partners-website/"
+license-url: "https://github.com/mustakeemlee/capital-partners-website/blob/main/LICENSE"

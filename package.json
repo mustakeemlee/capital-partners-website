@@ -1,6 +1,7 @@
 {
   "name": "capital-partners-website",
   "private": true,
+  "license": "UNLICENSED",
   "scripts": {
     "serve": "node tests/static-server.js",
     "test": "npm run test:app && npm run test:external",
