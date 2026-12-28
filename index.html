@@ -160,6 +160,7 @@
     }
     .nav-links a:hover { color: var(--gold-light); }
     .nav-cta { display: flex; align-items: center; gap: 12px; }
+    .nav-cta .btn { padding: 10px 24px; font-size: 11px; }
 
     /* ─── HERO ──────────────────────────────────────────────────────── */
     .hero {
@@ -398,6 +399,7 @@
     .features {
       display: flex; flex-direction: column; gap: 12px; margin-bottom: 40px;
     }
+    .platform-actions { display: flex; flex-wrap: wrap; gap: 12px; }
     .feature {
       display: flex; align-items: flex-start; gap: 16px;
       padding: 18px 20px; border: 1px solid var(--border);
@@ -721,8 +723,9 @@
       color: var(--gold); font-size: 24px; padding: 4px 8px;
       line-height: 1;
     }
-    @media (max-width: 768px) {
+    @media (max-width: 900px) {
       .hamburger { display: block; }
+      .nav-links, .nav-cta { display: none; }
     }
 
     /* ─── MOBILE MENU ───────────────────────────────────────────────── */
@@ -752,6 +755,7 @@
       letter-spacing: 0.04em; transition: color var(--transition);
     }
     .mobile-nav-links a:hover { color: var(--gold-light); }
+    .mobile-menu-actions { display: flex; flex-direction: column; align-items: center; gap: 12px; }
     .mobile-book-btn { font-size: 13px !important; }
 
     /* ─── RESPONSIVE ────────────────────────────────────────────────── */
@@ -763,10 +767,10 @@
       .steps::before { display: none; }
       .testimonials-grid { grid-template-columns: 1fr; max-width: 540px; margin: 0 auto; }
       .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+      .nav-links { gap: 24px; }
+      .nav-cta .btn { padding: 10px 16px; font-size: 10px; }
     }
     @media (max-width: 768px) {
-      .nav-links { display: none; }
-      .nav-cta { display: none; }
       .container { padding: 0 20px; }
       .book-row { grid-template-columns: 1fr; }
       .hero-badges { flex-direction: column; gap: 24px; }
@@ -797,7 +801,8 @@
         <li><a href="#faq">FAQ</a></li>
       </ul>
       <div class="nav-cta">
-        <a href="#book" class="btn btn-outline" style="padding:10px 24px;font-size:11px;">Book a Call</a>
+        <a href="https://market-bias-app.vercel.app/login" target="_blank" rel="noopener noreferrer" class="btn btn-gold">Member Login</a>
+        <a href="#book" class="btn btn-outline">Book a Call</a>
       </div>
       <button class="hamburger" id="hamburger" aria-label="Open menu">&#9776;</button>
     </div>
@@ -813,7 +818,10 @@
       <a href="#testimonials">Members</a>
       <a href="#faq">FAQ</a>
     </nav>
-    <a href="#book" class="btn btn-gold mobile-book-btn">Book a Call</a>
+    <div class="mobile-menu-actions">
+      <a href="https://market-bias-app.vercel.app/login" target="_blank" rel="noopener noreferrer" class="btn btn-gold mobile-book-btn">Member Login</a>
+      <a href="#book" class="btn btn-outline mobile-book-btn">Book a Call</a>
+    </div>
   </div>
 
   <!-- ─── HERO ───────────────────────────────────────────────────── -->
@@ -1045,7 +1053,10 @@
               </div>
             </div>
           </div>
-          <a href="#book" class="btn btn-gold">Get Member Access</a>
+          <div class="platform-actions">
+            <a href="#book" class="btn btn-gold">Get Member Access</a>
+            <a href="https://market-bias-app.vercel.app/login" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Member Login</a>
+          </div>
         </div>
         <div class="app-mockup fade-in fade-in-delay-1">
           <div class="app-mockup-bar">

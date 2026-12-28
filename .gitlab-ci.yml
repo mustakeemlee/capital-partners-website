@@ -1,0 +1,51 @@
+stages:
+  - test
+
+# Runs on merge requests (pre-merge) and on every push to the default branch
+# (i.e. every merged commit). Schedule/web runs are also accepted for ad-hoc
+# external routing checks.
+workflow:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_PIPELINE_SOURCE == "push"'
+    - if: '$CI_PIPELINE_SOURCE == "schedule"'
+    - if: '$CI_PIPELINE_SOURCE == "web"'
+    - when: never
+
+default:
+  interruptible: true
+
+variables:
+  # Must match one of the origins allowed by the Market Bias backend
+  # (ALLOWED_ORIGINS on Render). Override with a project CI/CD variable if
+  # the production site origin changes.
+  SITE_ORIGIN: "https://capitalpartners.co.za"
+  PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+
+app-functionality:
+  stage: test
+  image: mcr.microsoft.com/playwright:v1.66.1-noble
+  timeout: 15m
+  script:
+    - npm ci --no-audit --no-fund
+    - npx playwright test
+  artifacts:
+    when: always
+    paths:
+      - playwright-report/
+      - test-results/
+    expire_in: 1 week
+
+external-routing:
+  stage: test
+  image: node:22-bookworm-slim
+  timeout: 10m
+  # Render free instances can cold-start for ~50s; retry transient network failures.
+  retry:
+    max: 2
+    when:
+      - script_failure
+      - api_failure
+      - stuck_or_timeout_failure
+  script:
+    - node --test tests/external-routing.test.js

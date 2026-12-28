@@ -1,0 +1,16 @@
+{
+  "name": "capital-partners-website",
+  "private": true,
+  "scripts": {
+    "serve": "node tests/static-server.js",
+    "test": "npm run test:app && npm run test:external",
+    "test:app": "playwright test",
+    "test:external": "node --test tests/external-routing.test.js"
+  },
+  "dependencies": {
+    "@vercel/analytics": "^2.0.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1"
+  }
+}

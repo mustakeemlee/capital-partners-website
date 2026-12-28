@@ -57,6 +57,13 @@ Four inline behaviours at the bottom of `index.html`:
 
 - Email in footer: `info@capitalpartners.co.za`
 - Domain implies South African market; testimonials reference Johannesburg, Cape Town, Durban
+- Market Bias platform login: `https://market-bias-app.vercel.app/login` (linked from desktop nav, mobile menu, and `#platform`)
+
+## Testing & CI
+
+- `npm run test:app` — Playwright tests in `tests/app.spec.js` (browser UI, API interception, form routing). Locally use `PLAYWRIGHT_CHANNEL=chrome npm run test:app` to reuse installed Chrome.
+- `npm run test:external` — live routing checks in `tests/external-routing.test.js` for the status API, login page, Web3Forms and Google Fonts; `SITE_ORIGIN` defaults to `https://capitalpartners.co.za`.
+- `.gitlab-ci.yml` runs both jobs on merge requests and every push to the default branch (merged commits). The Market Bias backend's `ALLOWED_ORIGINS` must include `SITE_ORIGIN`.
 
 ---
 
