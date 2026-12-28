@@ -16,10 +16,10 @@ default:
   interruptible: true
 
 variables:
-  # Must match one of the origins allowed by the Market Bias backend
-  # (ALLOWED_ORIGINS on Render). Override with a project CI/CD variable if
-  # the production site origin changes.
-  SITE_ORIGIN: "https://capitalpartners.co.za"
+  # Current live site origin (GitHub Pages). It must be listed in the Market
+  # Bias backend's ALLOWED_ORIGINS on Render. Override with a project CI/CD
+  # variable when the site moves to https://capitalpartners.co.za.
+  SITE_ORIGIN: "https://mustakeemlee.github.io"
   PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
 
 app-functionality:
